@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+ssr-checker-env/
+
+# Testing and tooling caches
+.pytest_cache/
+.benchmarks/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+test-results/
+playwright-report/
+.mypy_cache/
+.ruff_cache/
+
+# Environment files and secrets (templates end in .example and are committed)
+.env
+.env.*
+!.env.example
+!.env.*.example
+k8s/secrets.yaml
+*.pem
+*.key
+secrets/
+
+# Runtime data written by the application (never commit these)
+data/
+uploads/
+reports/
+test_reports/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Private input lists and scan outputs. Keep real URL lists out of the repository;
+# examples/ holds small synthetic inputs.
+Rendering Issues Websites*.csv
+demo_traces.db
+
+# Editors, OS and local tool settings
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (only used for optional tooling)
+node_modules/
+
+# Docker local overrides
+docker-compose.override.yml
+

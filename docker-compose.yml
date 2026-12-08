@@ -1,0 +1,23 @@
+# Local use: `docker compose up --build`, then open http://localhost:5000
+#
+# The port is published on 127.0.0.1 only. SSR Checker refuses internal addresses
+# and has rate limits, but it has no login: before you publish the port anywhere
+# else, read "Deployment" in README.md and SECURITY.md.
+services:
+  ssr-checker:
+    build: .
+    init: true
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:${SSR_PORT:-5000}:5000"
+    environment:
+      SSR_ENV: development
+      SSR_MAX_CONCURRENCY: ${SSR_MAX_CONCURRENCY:-3}
+      SSR_MAX_URLS_PER_JOB: ${SSR_MAX_URLS_PER_JOB:-500}
+      SSR_HOST_DELAY: ${SSR_HOST_DELAY:-1.0}
+    volumes:
+      - ssr-data:/data
+    restart: unless-stopped
+
+volumes:
+  ssr-data:

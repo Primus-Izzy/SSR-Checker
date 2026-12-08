@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Results - SSR Checker{% endblock %}
+{% block content %}
+<section class="card" data-job-id="{{ job_id }}" id="job">
+  <div class="row">
+    <h1 id="job-title">Analysis</h1>
+    <span id="job-status" class="badge" aria-live="polite">loading</span>
+  </div>
+  <progress id="progress" max="1" value="0" aria-label="Progress"></progress>
+  <p id="progress-text" class="muted" aria-live="polite"></p>
+  <p id="job-error" class="error" role="alert" hidden></p>
+  <div class="row actions">
+    <button id="cancel" type="button" hidden>Cancel</button>
+    <a id="dl-pdf" class="button" href="/api/jobs/{{ job_id }}/export.pdf">PDF report</a>
+    <a id="dl-json" class="button" href="/api/jobs/{{ job_id }}/export.json">JSON</a>
+    <a id="dl-csv" class="button" href="/api/jobs/{{ job_id }}/export.csv">CSV</a>
+  </div>
+</section>
+
+<section class="card" id="results-card" hidden>
+  <div id="summary" class="summary"></div>
+  <div class="toolbar">
+    <label>Search <input id="filter-text" type="search" placeholder="part of a URL"></label>
+    <label>Verdict
+      <select id="filter-verdict">
+        <option value="">All</option>
+        <option value="server-rendered">Server-rendered</option>
+        <option value="partially server-rendered">Partially server-rendered</option>
+        <option value="client-rendered">Client-rendered</option>
+        <option value="problem">Could not be scored</option>
+      </select></label>
+    <fieldset class="mode" aria-label="Detail level">
+      <label><input type="radio" name="mode" value="simple" checked> Simple</label>
+      <label><input type="radio" name="mode" value="advanced"> Advanced</label>
+    </fieldset>
+  </div>
+  <div class="table-wrap">
+    <table id="results">
+      <thead><tr><th>URL</th><th>Verdict</th><th class="num">Score</th>
+        <th class="adv num">Content</th><th class="adv num">Metadata</th><th class="adv num">Structured data</th><th class="adv num">Links</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p id="no-matches" class="muted" hidden>No result matches the filter.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='job.js') }}"></script>{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}How it works - SSR Checker{% endblock %}
+{% block content %}
+<section class="card prose">
+  {% if not_found %}<h1>Page not found</h1><p><a href="{{ url_for('index') }}">Back to the analyser</a></p>{% endif %}
+  <h1>How it works</h1>
+  <p>Search engines, link previews and some AI crawlers read the HTML a server sends and may never run JavaScript.
+    SSR Checker shows what is in that HTML and what only appears once scripts have run.</p>
+  <ol>
+    <li>The page is loaded in headless Chromium with JavaScript turned off: this is the server-rendered version.</li>
+    <li>It is loaded again with JavaScript on. The checker waits for the page to stop changing (up to 10 s), then reads it.</li>
+    <li>It compares visible words, the title and SEO meta tags, JSON-LD structured data and links, and takes a screenshot of each version.</li>
+  </ol>
+  <h2>The score</h2>
+  <p>60% content match + 20% metadata + 10% structured data + 10% links. The content match is the share of the words visible after
+    JavaScript ran that are already visible without it. At 90% or more the page counts as server-rendered, from 50% as partially server-rendered,
+    below that as client-rendered.</p>
+  <h2>Limits</h2>
+  <ul>
+    <li>Pages that need a login, a cookie banner click or user interaction are analysed as an anonymous first visit.</li>
+    <li>Words are split on spaces and punctuation, so for languages written without spaces the content match is coarse.</li>
+    <li>A page that is still changing after 10 s is flagged; its rendered content may be incomplete.</li>
+    <li>The result describes one load at one time. Personalised or A/B-tested pages can differ between loads.</li>
+  </ul>
+</section>
+{% endblock %}

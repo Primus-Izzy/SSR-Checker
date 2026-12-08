@@ -1,0 +1,8 @@
+# Runtime dependencies of SSR Checker (Python 3.10+).
+# Chromium is installed separately: `playwright install chromium`
+flask>=3.0,<4
+playwright>=1.49,<2
+pillow>=10.4,<14
+reportlab>=4.2,<6
+openpyxl>=3.1,<4
+gunicorn>=22.0,<24

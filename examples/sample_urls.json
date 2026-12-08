@@ -1,0 +1,6 @@
+[
+  {"url": "https://example.com/", "name": "Example Domain"},
+  {"url": "https://example.org/", "name": "Example Organisation"},
+  "https://example.net/",
+  {"website": "https://www.iana.org/domains/reserved"}
+]

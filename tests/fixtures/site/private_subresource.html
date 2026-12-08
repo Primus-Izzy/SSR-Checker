@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page with a private-network image</title>
+</head>
+<body>
+  <h1>Subresource on a private address</h1>
+  <p>The image below points at a cloud metadata address. The URL guard must block it.</p>
+  <img src="http://169.254.169.254/latest/meta-data/" alt="metadata probe" width="10" height="10">
+</body>
+</html>

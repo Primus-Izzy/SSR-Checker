@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Does the server send your content, or only JavaScript?</h1>
+  <p class="muted">Each page is loaded twice in a headless browser, once without and once with JavaScript.
+    The checker compares the text, the SEO metadata, the structured data and the links, and gives a score from 0 to 100.</p>
+
+  <form id="analyse-form" method="post" action="/api/jobs" enctype="multipart/form-data" novalidate>
+    <label for="urls">URLs (one per line)</label>
+    <textarea id="urls" name="urls" rows="4" placeholder="https://example.com&#10;https://example.org/blog"></textarea>
+
+    <label for="file">or upload a list</label>
+    <input id="file" name="file" type="file" accept=".txt,.csv,.json,.xlsx">
+    <p class="hint">TXT (one URL per line), CSV or XLSX (a <code>url</code> column, or the first column), JSON (a list, or <code>{"urls": [...]}</code>).
+      Examples:
+      {% for name in examples %}<a href="{{ url_for('example', name=name) }}">{{ name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.
+      Limit: {{ limits.max_urls_per_job }} URLs per job, {{ limits.max_upload_mb }} MB per file.</p>
+
+    <details id="advanced">
+      <summary>Advanced options</summary>
+      <div class="grid">
+        <div><label for="timeout">Page timeout (seconds)</label>
+          <input id="timeout" name="timeout" type="number" min="5" max="120" value="30"></div>
+        <div><label for="concurrency">Pages in parallel</label>
+          <input id="concurrency" name="concurrency" type="number" min="1" max="{{ limits.max_concurrency }}" value="3"></div>
+        <div><label for="settle_ms">Wait until the page is quiet for (ms)</label>
+          <input id="settle_ms" name="settle_ms" type="number" min="0" max="5000" step="100" value="1000"></div>
+        <div><label for="viewport">Screen size</label>
+          <select id="viewport" name="viewport"><option value="desktop">Desktop 1280 px</option><option value="mobile">Phone 390 px</option></select></div>
+        <div><label for="url_column">Column with the URLs</label>
+          <input id="url_column" name="url_column" type="text" placeholder="detected automatically"></div>
+      </div>
+      <p class="hint">Requests to the same site are spaced {{ '%g'|format(limits.host_delay) }} s apart. The browser identifies itself as SSR-Checker.</p>
+    </details>
+
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <button id="submit" type="submit" class="primary">Analyse</button>
+  </form>
+</section>
+
+<section class="card" id="recent" hidden>
+  <h2>Recent jobs</h2>
+  <ul id="recent-list" class="plain"></ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='index.js') }}"></script>{% endblock %}

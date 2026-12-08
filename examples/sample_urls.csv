@@ -1,0 +1,5 @@
+url,name,category
+https://example.com/,Example Domain,Static page
+https://example.org/,Example Organisation,Static page
+https://example.net/,Example Network,Static page
+https://www.iana.org/domains/reserved,IANA reserved domains,Documentation

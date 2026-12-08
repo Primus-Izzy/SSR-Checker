@@ -1,0 +1,5 @@
+# One URL per line. Lines starting with # are ignored.
+https://example.com/
+https://example.org/
+https://example.net/
+www.iana.org/domains/reserved

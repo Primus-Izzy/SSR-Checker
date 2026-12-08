@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SSR Checker fixture site</title></head>
+<body>
+  <h1>SSR Checker fixture site</h1>
+  <ul>
+    <li><a href="/ssr">Server-rendered page</a></li>
+    <li><a href="/csr">Client-rendered SPA shell</a></li>
+    <li><a href="/hybrid">Hybrid page with hydration data</a></li>
+    <li><a href="/js-meta">JavaScript rewrites title and meta tags</a></li>
+    <li><a href="/slow?delay=3">Slow response (3 s)</a></li>
+    <li><a href="/delayed-render">Content rendered 1.5 s after load</a></li>
+    <li><a href="/does-not-exist">404 page</a></li>
+    <li><a href="/redirect">Redirect to /ssr</a></li>
+    <li><a href="/redirect-chain">Two redirects to /ssr</a></li>
+    <li><a href="/error">500 error</a></li>
+  </ul>
+</body>
+</html>

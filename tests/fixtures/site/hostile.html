@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><script>window.__xss = 1</script>"><img src=x onerror="window.__xss=2">=HYPERLINK("http://evil.example")</title>
+  <meta name="description" content="&lt;img src=x onerror=&quot;window.__xss=3&quot;&gt; and &lt;/script&gt;">
+  <meta property="og:title" content="@SUM(1+1)">
+</head>
+<body>
+  <h1>&lt;svg onload="window.__xss=4"&gt; heading</h1>
+  <p>Hostile text: &lt;script&gt;window.__xss = 5&lt;/script&gt; =1+1 @SUM(A1) -2+3 &amp;amp; done.</p>
+  <script>
+    // JavaScript rewrites metadata with markup, so the warnings quote hostile values too.
+    document.title = '<img src=x onerror="window.__xss=6">';
+    document.querySelector('meta[name="description"]').setAttribute('content', '=cmd|" /C calc"!A0');
+  </script>
+</body>
+</html>

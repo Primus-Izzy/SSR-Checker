@@ -1,0 +1,4 @@
+body { font-family: sans-serif; margin: 2rem; color: #222; background: #fff; }
+nav a { margin-right: 1rem; }
+main { max-width: 40rem; }
+.recommended { border: 2px solid #2a7; padding: 1rem; margin-top: 1rem; }

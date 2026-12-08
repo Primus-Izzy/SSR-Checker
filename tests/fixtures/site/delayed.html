@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Acme Garden Tools - Spring catalogue</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+  <div id="root"><p>Loading</p></div>
+  <script src="/static/content.js"></script>
+  <script>
+    // Renders the content 1.5 seconds after load, like an app waiting for an API call.
+    setTimeout(function () { document.getElementById('root').innerHTML = window.ACME_BODY; }, 1500);
+  </script>
+</body>
+</html>

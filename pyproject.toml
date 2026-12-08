@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssr-checker"
+version = "1.0.0"
+description = "Compare what a server sends with what a browser renders, and score the difference."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Isreal Oyarinde"}]
+keywords = ["ssr", "server-side-rendering", "seo", "javascript", "playwright"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "flask>=3.0,<4",
+    "playwright>=1.49,<2",
+    "pillow>=10.4,<14",
+    "reportlab>=4.2,<6",
+    "openpyxl>=3.1,<4",
+]
+
+[project.optional-dependencies]
+server = ["gunicorn>=22.0,<24"]
+dev = ["pytest>=8.0,<10"]
+
+[project.scripts]
+ssr-checker = "ssr_checker.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/Primus-Izzy/SSR-Checker"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ssr_checker*"]
+
+[tool.setuptools.package-data]
+ssr_checker = ["templates/*.html", "static/*"]
